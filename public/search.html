@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>جستجو - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="search-container">
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">جستجو در بازار</h1>
+                    <p class="page-subtitle">جستجوی محصولات و فروشندگان محلی</p>
+                </div>
+            </div>
+            <div class="filter-bar">
+                <form class="search-bar" id="search-form" role="search" style="flex:1; min-width:220px; box-shadow:none; border:1px solid var(--color-border-strong)">
+                    <div class="search-field">
+                        <label for="search-input" class="visually-hidden">جستجو</label>
+                        <input type="search" id="search-input" placeholder="نام محصول یا فروشنده..." autocomplete="off">
+                    </div>
+                    <button class="btn btn-primary" type="submit">جستجو</button>
+                </form>
+                <div class="search-tabs" role="tablist" aria-label="نوع جستجو">
+                    <button class="search-tab active" type="button" role="tab" aria-selected="true" data-tab="products">محصولات</button>
+                    <button class="search-tab" type="button" role="tab" aria-selected="false" data-tab="vendors">فروشندگان</button>
+                </div>
+            </div>
+            <p class="search-summary" id="search-summary" aria-live="polite"></p>
+            <div id="search-results" class="products-grid" aria-live="polite"></div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/search.js"></script>
+</body>
+</html>

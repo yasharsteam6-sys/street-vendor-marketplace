@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>محصول - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="container">
+            <nav class="breadcrumb" aria-label="مسیر">
+                <a href="/">خانه</a>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                <a href="/vendor.html" id="vendor-link">فروشنده</a>
+                <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                <span id="product-title" aria-current="page">محصول</span>
+            </nav>
+            <div id="product-loading" class="loading">
+                <div class="spinner" role="status"></div>
+                <span>در حال بارگذاری محصول...</span>
+            </div>
+            <div id="product-content" class="hidden">
+                <div class="product-layout">
+                    <div class="product-gallery">
+                        <div id="product-image" class="product-image-main"></div>
+                    </div>
+                    <div class="product-info">
+                        <p id="product-vendor" class="vendor-name" style="margin-bottom:10px"></p>
+                        <h1 id="product-name"></h1>
+                        <p id="product-price" class="price"></p>
+                        <p id="product-description" class="product-description"></p>
+                        <div class="quantity-row">
+                            <label for="quantity">تعداد:</label>
+                            <div class="quantity-input">
+                                <button type="button" id="qty-decrease" aria-label="کاهش تعداد">−</button>
+                                <input type="number" id="quantity" value="1" min="1" max="999" dir="ltr" aria-label="تعداد">
+                                <button type="button" id="qty-increase" aria-label="افزایش تعداد">+</button>
+                            </div>
+                            <span id="stock-info" class="stock-pill"></span>
+                        </div>
+                        <div class="product-buy-row">
+                            <button id="add-to-cart-btn" class="btn btn-primary btn-lg">افزودن به سبد خرید</button>
+                            <button id="buy-now-btn" class="btn btn-secondary btn-lg">خرید سریع</button>
+                        </div>
+                        <div class="product-perks">
+                            <span class="perk">تحویل در محل فروشگاه</span>
+                            <span class="perk">پشتیبانی مستقیم از فروشنده محلی</span>
+                        </div>
+                    </div>
+                </div>
+                <section class="panel" style="margin-top: var(--space-10)">
+                    <div class="card-head">
+                        <h3>اطلاعات فروشگاه</h3>
+                        <a class="btn btn-soft btn-sm" id="vendor-page-link" href="#">صفحه فروشگاه</a>
+                    </div>
+                    <div class="card-body">
+                        <div id="vendor-info" class="profile-readout"></div>
+                        <div id="vendor-map" class="map-frame is-short" style="margin-top: var(--space-5)"></div>
+                    </div>
+                </section>
+            </div>
+            <div id="product-error" class="error-state hidden">
+                <span class="empty-icon"></span>
+                <h2>محصول یافت نشد</h2>
+                <p>این محصول ممکن است حذف شده باشد یا وجود نداشته باشد.</p>
+                <a class="btn btn-primary" href="/">بازگشت به صفحه اصلی</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/product.js"></script>
+</body>
+</html>

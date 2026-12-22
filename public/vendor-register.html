@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ثبت‌نام فروشنده - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="form-container is-wide">
+            <h2 class="form-title">ثبت‌نام به عنوان فروشنده</h2>
+            <p class="form-subtitle">شروع به فروش در بازارچه خیابانی. درخواست شما توسط تیم ما بررسی خواهد شد.</p>
+            <div class="steps" aria-hidden="true">
+                <span class="step is-active"><span class="step-dot">۱</span> حساب کاربری</span>
+                <span class="step-sep"></span>
+                <span class="step is-active"><span class="step-dot">۲</span> اطلاعات فروشگاه</span>
+                <span class="step-sep"></span>
+                <span class="step is-active"><span class="step-dot">۳</span> موقعیت مکانی</span>
+            </div>
+            <form id="vendor-register-form" novalidate>
+                <fieldset class="fieldset">
+                    <legend>اطلاعات حساب کاربری</legend>
+                    <div class="vendor-register-grid">
+                        <div class="form-group">
+                            <label for="name">نام کامل</label>
+                            <input type="text" id="name" name="name" required placeholder="نام و نام خانوادگی خود را وارد کنید">
+                        </div>
+                        <div class="form-group">
+                            <label for="email">ایمیل</label>
+                            <input type="email" id="email" name="email" required placeholder="ایمیل خود را وارد کنید" dir="ltr" autocomplete="username">
+                        </div>
+                    </div>
+                    <div class="vendor-register-grid">
+                        <div class="form-group">
+                            <label for="password">رمز عبور</label>
+                            <input type="password" id="password" name="password" required placeholder="رمز عبور (حداقل ۶ کاراکتر)" minlength="6" dir="ltr" autocomplete="new-password">
+                        </div>
+                        <div class="form-group">
+                            <label for="confirmPassword">تأیید رمز عبور</label>
+                            <input type="password" id="confirmPassword" name="confirmPassword" required placeholder="رمز عبور را تکرار کنید" dir="ltr" autocomplete="new-password">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend>اطلاعات فروشگاه</legend>
+                    <div class="form-group">
+                        <label for="businessName">نام فروشگاه <span class="required">*</span></label>
+                        <input type="text" id="businessName" name="businessName" required placeholder="نام فروشگاه خود را وارد کنید">
+                    </div>
+                    <div class="form-group">
+                        <label for="description">توضیحات</label>
+                        <textarea id="description" name="description" rows="3" placeholder="در مورد فروشگاه، محصولات و خدمات خود توضیح دهید"></textarea>
+                    </div>
+                    <div class="vendor-register-grid">
+                        <div class="form-group">
+                            <label for="phone">شماره تماس</label>
+                            <input type="tel" id="phone" name="phone" placeholder="شماره تماس فروشگاه" dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="address">آدرس</label>
+                            <input type="text" id="address" name="address" placeholder="آدرس محل فروشگاه">
+                        </div>
+                    </div>
+                </fieldset>
+                <fieldset class="fieldset">
+                    <legend>موقعیت مکانی (روی نقشه کلیک کنید یا از GPS استفاده کنید)</legend>
+                    <div class="location-toolbar">
+                        <button type="button" id="get-gps-btn" class="btn btn-secondary">استفاده از موقعیت GPS</button>
+                        <button type="button" id="clear-location-btn" class="btn btn-ghost">حذف موقعیت</button>
+                    </div>
+                    <div id="vendor-map" style="height:300px" title="نقشه"></div>
+                    <div class="location-coords" style="margin-top: var(--space-4)">
+                        <div class="form-group">
+                            <label for="latitude">عرض جغرافیایی</label>
+                            <input type="text" id="latitude" name="latitude" inputmode="decimal" placeholder="به صورت خودکار پر می‌شود" dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">طول جغرافیایی</label>
+                            <input type="text" id="longitude" name="longitude" inputmode="decimal" placeholder="به صورت خودکار پر می‌شود" dir="ltr">
+                        </div>
+                    </div>
+                    <p class="form-hint">روی نقشه کلیک کنید تا موقعیت خود را تعیین کنید، یا دکمه GPS را بزنید تا موقعیت خودکار تشخیص داده شود.</p>
+                </fieldset>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">ارسال برای تأیید</button>
+                    <a href="/login.html" class="btn btn-secondary btn-lg">انصراف</a>
+                </div>
+            </form>
+            <div class="auth-alt-links">
+                <span>قبلاً ثبت‌نام کرده‌اید؟ <a href="/login.html">ورود کنید</a></span>
+            </div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/vendor-register.js"></script>
+</body>
+</html>

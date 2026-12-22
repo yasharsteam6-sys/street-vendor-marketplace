@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg-grocery-2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff3d6"/>
+      <stop offset="1" stop-color="#ffe3a1"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg-grocery-2)"/>
+  <circle cx="352" cy="150" r="96" fill="#b07818" opacity="0.14"/>
+  
+  <path d="M 228 89 h 144 l -17 129 a 25 25 0 0 1 -25 25 h -60 a 25 25 0 0 1 -25 -25 Z" fill="#b07818" opacity="0.9"/>
+  <path d="M 228 89 a 72 42 0 0 0 144 0" fill="none" stroke="#b07818" stroke-width="11"/>
+  <line x1="300" y1="46" x2="300" y2="86" stroke="#b07818" stroke-width="11" stroke-linecap="round"/>
+  <text x="300" y="356" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="30" font-weight="bold" fill="#b07818">خواربار و سوپرمارکت</text>
+</svg>

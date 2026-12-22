@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مرکز مدیریت بازارچه - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/css/admin.css">
+    <link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="admin">
+    <a class="skip-link" href="#admin-content">رفتن به محتوای اصلی</a>
+    <div class="admin-shell" id="admin-shell">
+
+      <aside class="admin-sidebar" id="admin-sidebar" aria-label="ناوبری مدیریت">
+        <div class="admin-sidebar-brand">
+          <span class="logo-mark"></span>
+          <span class="brand-text"><strong>مرکز مدیریت</strong><small>بازارچه خیابانی</small></span>
+        </div>
+        <nav class="admin-sidebar-scroll" id="admin-nav"></nav>
+        <div class="admin-sidebar-foot">
+          <button class="admin-collapse-btn" id="admin-collapse" type="button" aria-label="جمع کردن منو">
+            <span class="icon-wrap"></span><span class="collapse-label">جمع کردن منو</span>
+          </button>
+        </div>
+      </aside>
+      <div class="admin-scrim" id="admin-scrim" aria-hidden="true"></div>
+
+      <div class="admin-main">
+        <header class="admin-topbar">
+          <button class="admin-hamburger" id="admin-hamburger" type="button" aria-label="باز کردن منو" aria-controls="admin-sidebar"></button>
+          <div>
+            <h1 class="admin-page-title" id="admin-page-title">داشبورد</h1>
+            <p class="admin-page-sub" id="admin-page-sub">مرور کلی وضعیت بازارچه</p>
+          </div>
+          <div class="admin-topbar-spacer"></div>
+          <button class="btn btn-soft btn-sm" id="admin-refresh" type="button"></button>
+          <a class="btn btn-secondary btn-sm" href="/">بازدید از فروشگاه</a>
+        </header>
+
+        <main class="admin-content" id="admin-content">
+
+          <!-- DASHBOARD -->
+          <section class="admin-section is-active" id="sec-dashboard" aria-labelledby="sec-dashboard-h">
+            <h2 id="sec-dashboard-h" class="visually-hidden">داشبورد</h2>
+            <div class="admin-stats" id="dashboard-stats"></div>
+            <div class="admin-grid" style="grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);">
+              <section class="panel">
+                <div class="card-head"><h2>هشدارهای مهم</h2></div>
+                <div class="card-body" id="dashboard-alerts"></div>
+              </section>
+              <section class="panel">
+                <div class="card-head"><h2>سفارش‌ها بر اساس وضعیت</h2></div>
+                <div class="card-body" id="dashboard-orders"></div>
+              </section>
+            </div>
+            <div class="admin-grid" style="grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); margin-top: var(--space-6);">
+              <section class="panel">
+                <div class="card-head"><h2>فعالیت‌های اخیر ادمین</h2></div>
+                <div class="card-body" id="dashboard-admin-activity"></div>
+              </section>
+              <section class="panel">
+                <div class="card-head"><h2>فعالیت‌های اخیر فروشندگان</h2></div>
+                <div class="card-body" id="dashboard-vendor-activity"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- VENDORS -->
+          <section class="admin-section" id="sec-vendors" aria-labelledby="sec-vendors-h">
+            <h2 id="sec-vendors-h" class="visually-hidden">مدیریت فروشندگان</h2>
+            <div class="admin-filter-bar" id="vendor-filters"></div>
+            <section class="panel"><div class="table-wrap"><table class="data-table">
+              <thead><tr>
+                <th scope="col">نام فروشگاه</th><th scope="col">صاحب</th><th scope="col">ایمیل</th>
+                <th scope="col">تلفن</th><th scope="col">وضعیت</th><th scope="col">محصول‌ها</th>
+                <th scope="col">آخرین فعالیت</th><th scope="col">عملیات</th>
+              </tr></thead>
+              <tbody id="vendors-table-body"></tbody>
+            </table></div></section>
+            <div class="admin-pagination" id="vendor-pagination"></div>
+          </section>
+
+          <!-- VENDOR DETAIL -->
+          <section class="admin-section" id="sec-vendor-detail" aria-labelledby="sec-vendor-detail-h">
+            <h2 id="sec-vendor-detail-h" class="visually-hidden">جزئیات فروشنده</h2>
+            <div id="vendor-detail-root"></div>
+          </section>
+
+          <!-- PRODUCTS -->
+          <section class="admin-section" id="sec-products" aria-labelledby="sec-products-h">
+            <h2 id="sec-products-h" class="visually-hidden">مدیریت محصولات</h2>
+            <div class="admin-filter-bar" id="product-filters"></div>
+            <section class="panel"><div class="table-wrap"><table class="data-table">
+              <thead><tr>
+                <th scope="col">نام محصول</th><th scope="col">فروشگاه</th><th scope="col">قیمت</th>
+                <th scope="col">موجودی</th><th scope="col">دسته‌بندی</th><th scope="col">وضعیت</th>
+                <th scope="col">آخرین تغییر</th><th scope="col">عملیات</th>
+              </tr></thead>
+              <tbody id="products-table-body"></tbody>
+            </table></div></section>
+            <div class="admin-pagination" id="product-pagination"></div>
+          </section>
+
+          <!-- ORDERS -->
+          <section class="admin-section" id="sec-orders" aria-labelledby="sec-orders-h">
+            <h2 id="sec-orders-h" class="visually-hidden">مدیریت سفارش‌ها</h2>
+            <div class="admin-filter-bar" id="order-filters"></div>
+            <section class="panel"><div class="table-wrap"><table class="data-table">
+              <thead><tr>
+                <th scope="col">شناسه</th><th scope="col">مشتری</th><th scope="col">فروشنده</th>
+                <th scope="col">مبلغ</th><th scope="col">تعداد آیتم</th><th scope="col">وضعیت</th>
+                <th scope="col">تاریخ</th><th scope="col">عملیات</th>
+              </tr></thead>
+              <tbody id="orders-table-body"></tbody>
+            </table></div></section>
+            <div class="admin-pagination" id="order-pagination"></div>
+          </section>
+
+          <!-- ORDER DETAIL -->
+          <section class="admin-section" id="sec-order-detail" aria-labelledby="sec-order-detail-h">
+            <h2 id="sec-order-detail-h" class="visually-hidden">جزئیات سفارش</h2>
+            <div id="order-detail-root"></div>
+          </section>
+
+          <!-- CUSTOMERS -->
+          <section class="admin-section" id="sec-customers" aria-labelledby="sec-customers-h">
+            <h2 id="sec-customers-h" class="visually-hidden">مدیریت مشتریان</h2>
+            <div class="admin-filter-bar" id="customer-filters"></div>
+            <section class="panel"><div class="table-wrap"><table class="data-table">
+              <thead><tr>
+                <th scope="col">نام</th><th scope="col">ایمیل</th><th scope="col">وضعیت حساب</th>
+                <th scope="col">تعداد سفارش</th><th scope="col">مجموع خرید</th>
+                <th scope="col">آخرین سفارش</th><th scope="col">تاریخ ثبت‌نام</th><th scope="col">عملیات</th>
+              </tr></thead>
+              <tbody id="customers-table-body"></tbody>
+            </table></div></section>
+            <div class="admin-pagination" id="customer-pagination"></div>
+          </section>
+
+          <!-- CUSTOMER DETAIL -->
+          <section class="admin-section" id="sec-customer-detail" aria-labelledby="sec-customer-detail-h">
+            <h2 id="sec-customer-detail-h" class="visually-hidden">جزئیات مشتری</h2>
+            <div id="customer-detail-root"></div>
+          </section>
+
+          <!-- MONITORING -->
+          <section class="admin-section" id="sec-monitoring" aria-labelledby="sec-monitoring-h">
+            <h2 id="sec-monitoring-h" class="visually-hidden">مانیتورینگ</h2>
+            <div class="admin-tabs" id="monitoring-tabs">
+              <button class="admin-tab is-active" type="button" data-mtab="stores">مانیتورینگ فروشگاه</button>
+              <button class="admin-tab" type="button" data-mtab="system">سلامت سیستم</button>
+            </div>
+            <div id="monitoring-stores">
+              <div class="admin-kv" id="monitoring-store-summary" style="margin-bottom: var(--space-5);"></div>
+              <div class="admin-filter-bar" id="store-monitor-filters"></div>
+              <section class="panel"><div class="table-wrap"><table class="data-table">
+                <thead><tr>
+                  <th scope="col">فروشگاه</th><th scope="col">موقعیت</th><th scope="col">محصولات</th>
+                  <th scope="col">محصولات فعال</th><th scope="col">ناموجود</th>
+                  <th scope="col">آخرین فعالیت</th><th scope="col">آخرین سفارش</th><th scope="col">عملیات</th>
+                </tr></thead>
+                <tbody id="store-monitor-body"></tbody>
+              </table></div></section>
+            </div>
+            <div id="monitoring-system" hidden>
+              <div class="health-grid" id="system-health-grid"></div>
+              <section class="panel" style="margin-top: var(--space-5);">
+                <div class="card-head"><h2>عملیات ناموفق اخیر</h2></div>
+                <div class="card-body" id="failed-operations"></div>
+              </section>
+            </div>
+          </section>
+
+          <!-- MAP -->
+          <section class="admin-section" id="sec-map" aria-labelledby="sec-map-h">
+            <h2 id="sec-map-h" class="visually-hidden">نقشه فروشگاه‌ها</h2>
+            <div class="admin-kv" id="map-summary" style="margin-bottom: var(--space-5);"></div>
+            <section class="panel">
+              <div class="card-head"><h2>موقعیت فروشگاه‌های تأیید شده</h2></div>
+              <div class="card-body">
+                <div id="admin-store-map" class="map-canvas" style="height: 480px;"></div>
+                <div class="location-skeleton" id="admin-map-loading" hidden>
+                  <span>در حال بارگذاری نقشه…</span>
+                </div>
+              </div>
+            </section>
+            <section class="panel" style="margin-top: var(--space-5);">
+              <div class="card-head"><h2>فروشگاه‌های با مختصات نامعتبر</h2></div>
+              <div class="table-wrap"><table class="data-table">
+                <thead><tr><th scope="col">فروشگاه</th><th scope="col">مختصات ثبت شده</th><th scope="col">عملیات</th></tr></thead>
+                <tbody id="map-invalid-body"></tbody>
+              </table></div>
+            </section>
+          </section>
+
+          <!-- REPORTS -->
+          <section class="admin-section" id="sec-reports" aria-labelledby="sec-reports-h">
+            <h2 id="sec-reports-h" class="visually-hidden">گزارش‌ها و تحلیل‌ها</h2>
+            <div class="admin-filter-bar" id="report-filters"></div>
+            <div id="reports-root"></div>
+          </section>
+
+          <!-- ACTIVITY -->
+          <section class="admin-section" id="sec-activity" aria-labelledby="sec-activity-h">
+            <h2 id="sec-activity-h" class="visually-hidden">تاریخچه فعالیت</h2>
+            <div class="admin-filter-bar" id="activity-filters"></div>
+            <section class="panel">
+              <div class="card-head"><h2>لاگ ممیزی</h2>
+                <button class="btn btn-secondary btn-sm" id="activity-export" type="button"></button>
+              </div>
+              <div class="table-wrap"><table class="data-table">
+                <thead><tr>
+                  <th scope="col">زمان</th><th scope="col">نقش</th><th scope="col">عملیات</th>
+                  <th scope="col">موجودیت</th><th scope="col">نتیجه</th><th scope="col">توضیحات</th>
+                </tr></thead>
+                <tbody id="activity-table-body"></tbody>
+              </table></div>
+            </section>
+            <div class="admin-pagination" id="activity-pagination"></div>
+          </section>
+
+          <!-- NOTIFICATIONS -->
+          <section class="admin-section" id="sec-notifications" aria-labelledby="sec-notifications-h">
+            <h2 id="sec-notifications-h" class="visually-hidden">اعلان‌ها</h2>
+            <section class="panel">
+              <div class="card-head"><h2>اعلان‌های مدیریت</h2>
+                <button class="btn btn-secondary btn-sm" id="notif-read-all" type="button"></button>
+              </div>
+              <div id="notifications-root"></div>
+            </section>
+          </section>
+
+          <!-- SETTINGS -->
+          <section class="admin-section" id="sec-settings" aria-labelledby="sec-settings-h">
+            <h2 id="sec-settings-h" class="visually-hidden">تنظیمات</h2>
+            <div id="settings-root"></div>
+          </section>
+
+        </main>
+      </div>
+    </div>
+
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/admin-shell.js"></script>
+    <script src="/js/admin.js"></script>
+</body>
+</html>

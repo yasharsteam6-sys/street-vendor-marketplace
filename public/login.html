@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ورود - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="form-container">
+            <h2 class="form-title">خوش آمدید</h2>
+            <p class="form-subtitle">برای ورود به حساب کاربری خود اطلاعات زیر را وارد کنید</p>
+            <form id="login-form" novalidate>
+                <div class="form-group">
+                    <label for="email">ایمیل</label>
+                    <input type="email" id="email" name="email" required placeholder="ایمیل خود را وارد کنید" dir="ltr" autocomplete="username">
+                    <span class="form-error hidden" id="email-error"></span>
+                </div>
+                <div class="form-group">
+                    <label for="password">رمز عبور</label>
+                    <input type="password" id="password" name="password" required placeholder="رمز عبور خود را وارد کنید" dir="ltr" autocomplete="current-password">
+                    <span class="form-error hidden" id="password-error"></span>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-lg">ورود</button>
+                </div>
+            </form>
+            <div class="auth-alt-links">
+                <span>حساب کاربری ندارید؟ <a href="/register.html">ثبت‌نام کنید</a></span>
+                <span>فروشنده هستید؟ <a href="/vendor-register.html">ثبت‌نام به عنوان فروشنده</a></span>
+            </div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/login.js"></script>
+</body>
+</html>

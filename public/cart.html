@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سبد خرید - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="cart-container">
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">سبد خرید</h1>
+                    <p class="page-subtitle">سفارش‌های شما از هر فروشنده جداگانه ثبت می‌شوند</p>
+                </div>
+            </div>
+            <div id="cart-empty" class="empty-state hidden">
+                <span class="empty-icon"></span>
+                <h2>سبد خرید شما خالی است</h2>
+                <p>محصولاتی از فروشندگان محلی اضافه کنید!</p>
+                <a class="btn btn-primary" href="/">ادامه خرید</a>
+            </div>
+            <div id="cart-content" class="hidden">
+                <div id="cart-items"></div>
+                <div class="cart-layout">
+                    <div></div>
+                    <aside class="cart-summary" aria-label="خلاصه سفارش">
+                        <h2>خلاصه سفارش</h2>
+                        <div class="summary-row"><span>جمع کل</span><span id="subtotal">۰ تومان</span></div>
+                        <div class="summary-row delivery"><span>تحویل</span><span>تحویل در محل فروشنده</span></div>
+                        <div class="summary-row total"><span>مبلغ قابل پرداخت</span><span id="total">۰ تومان</span></div>
+                        <button id="checkout-btn" class="btn btn-primary btn-block btn-lg" disabled>تسویه حساب</button>
+                        <p class="cart-note">شما سفارش‌های خود را از محل هر فروشنده تحویل می‌گیرید</p>
+                    </aside>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/cart.js"></script>
+</body>
+</html>

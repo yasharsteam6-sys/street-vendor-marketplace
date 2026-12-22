@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سفارش‌های من - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="orders-container">
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">سفارش‌های من</h1>
+                    <p class="page-subtitle">تاریخچه کامل خریدهای شما</p>
+                </div>
+            </div>
+            <div id="orders-loading" class="loading">
+                <div class="spinner" role="status"></div>
+                <span>در حال بارگذاری سفارش‌ها...</span>
+            </div>
+            <div id="orders-content">
+                <div id="orders-list" aria-live="polite"></div>
+                <div id="no-orders" class="empty-state hidden">
+                    <span class="empty-icon"></span>
+                    <h2>هنوز سفارشی ندارید</h2>
+                    <p>از فروشندگان محلی خرید کنید!</p>
+                    <a class="btn btn-primary" href="/">مشاهده محصولات</a>
+                </div>
+            </div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/orders.js"></script>
+</body>
+</html>

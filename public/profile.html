@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>حساب من - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="profile-container">
+            <div class="page-head">
+                <div>
+                    <h1 class="page-title">حساب من</h1>
+                    <p class="page-subtitle">اطلاعات حساب و امنیت</p>
+                </div>
+            </div>
+            <section class="profile-section">
+                <div class="profile-section-header"><h2>اطلاعات حساب</h2></div>
+                <div class="profile-form">
+                    <form id="profile-form" novalidate>
+                        <div class="form-group">
+                            <label for="profile-name">نام کامل</label>
+                            <input type="text" id="profile-name" name="name" required>
+                            <span class="form-error hidden" id="profile-name-error"></span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-email">ایمیل</label>
+                            <input type="email" id="profile-email" name="email" required readonly dir="ltr">
+                            <span class="form-hint">ایمیل قابل تغییر نیست</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="profile-role">نقش</label>
+                            <input type="text" id="profile-role" name="role" readonly>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">به‌روزرسانی حساب</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <section class="profile-section">
+                <div class="profile-section-header"><h2>تغییر رمز عبور</h2></div>
+                <div class="profile-form">
+                    <form id="password-form" novalidate>
+                        <div class="form-group">
+                            <label for="current-password">رمز عبور فعلی</label>
+                            <input type="password" id="current-password" name="currentPassword" required dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="new-password">رمز عبور جدید</label>
+                            <input type="password" id="new-password" name="newPassword" required minlength="6" dir="ltr">
+                            <span class="form-hint">حداقل ۶ کاراکتر</span>
+                        </div>
+                        <div class="form-group">
+                            <label for="confirm-new-password">تأیید رمز عبور جدید</label>
+                            <input type="password" id="confirm-new-password" name="confirmNewPassword" required dir="ltr">
+                            <span class="form-error hidden" id="password-match-error"></span>
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">تغییر رمز عبور</button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+            <section id="vendor-section" class="profile-section hidden">
+                <div class="profile-section-header"><h2>اطلاعات فروشندگی</h2></div>
+                <div class="profile-form">
+                    <div id="vendor-info-display" class="profile-readout"></div>
+                    <a href="/vendor-dashboard.html" class="btn btn-primary mt-4">رفتن به پنل فروشنده</a>
+                </div>
+            </section>
+
+            <!-- Customer residential location. Optional; until it is set the
+                 homepage falls back to general recommendations. -->
+            <section id="customer-location-section" class="profile-section hidden">
+                <div class="profile-section-header">
+                    <h2>محله سکونت</h2>
+                    <p class="profile-section-hint">برای پیشنهاد فروشگاه‌های اطراف خانه شما. این موقعیت فقط برای حساب شما استفاده می‌شود.</p>
+                </div>
+                <div class="profile-form">
+                    <div id="location-status" class="profile-readout"></div>
+                    <div class="form-group">
+                        <label for="profile-loc-city">شهر / محله</label>
+                        <input type="text" id="profile-loc-city" placeholder="مثال: تهران، ولیعصر" autocomplete="off">
+                    </div>
+                    <div class="form-group">
+                        <label for="profile-loc-address">نشانی</label>
+                        <input type="text" id="profile-loc-address" placeholder="خیابان، کوچه، پلاک" autocomplete="street-address">
+                    </div>
+                    <div class="register-location">
+                        <div class="register-location-map" id="profile-map"></div>
+                        <div class="register-location-actions">
+                            <button type="button" class="btn btn-secondary btn-sm" id="profile-loc-gps-btn">
+                                <span id="profile-loc-gps-label">دریافت موقعیت فعلی (GPS)</span>
+                            </button>
+                            <button type="button" class="btn btn-ghost btn-sm" id="profile-loc-clear-btn">پاک کردن انتخاب</button>
+                        </div>
+                        <div class="register-location-readout" id="profile-loc-readout" role="status" aria-live="polite">
+                            روی نقشه کلیک کنید یا از GPS استفاده کنید.
+                        </div>
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-primary" id="profile-loc-save">ذخیره محله سکونت</button>
+                        <button type="button" class="btn btn-ghost hidden" id="profile-loc-remove">حذف محله سکونت</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/profile.js"></script>
+</body>
+</html>

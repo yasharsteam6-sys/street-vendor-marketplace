@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>بازارچه خیابانی</title>
+    <meta name="description" content="غذاهای اصیل خیابانی و محصولات محلی را از فروشندگان محله خودتان بخرید.">
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+
+    <main class="main" id="main-content">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <div>
+                    <span class="hero-eyebrow">بازار محله شما</span>
+                    <h1 id="hero-title">فروشندگان خیابانی <span class="accent">اطراف شما</span> را پیدا کنید</h1>
+                    <p>غذاهای اصیل خیابانی، دست‌سازها و محصولات محلی را از فروشندگان محله خودتان بخرید. سفارش‌ها مستقل از هر فروشنده ثبت می‌شوند.</p>
+                    <form class="search-bar" id="search-form" role="search">
+                        <div class="search-field">
+                            <label for="search-input" class="visually-hidden">جستجوی محصولات یا فروشندگان</label>
+                            <input type="search" id="search-input" placeholder="جستجوی محصولات یا فروشندگان..." autocomplete="off">
+                        </div>
+                        <button class="btn btn-primary" type="submit">جستجو</button>
+                    </form>
+                    <div class="hero-stats">
+                        <div class="hero-stat"><strong id="hero-vendors">۰</strong><span>فروشنده فعال</span></div>
+                        <div class="hero-stat"><strong id="hero-products">۰</strong><span>محصول</span></div>
+                        <div class="hero-stat"><strong>۲۴/۷</strong><span>قابل دسترس</span></div>
+                    </div>
+                </div>
+                <div class="hero-card" aria-hidden="true">
+                    <div class="hero-card-row">
+                        <span class="pin">📍</span>
+                        <div><strong>بازار محله</strong><small>نزدیک‌ترین فروشندگان</small></div>
+                    </div>
+                    <div class="hero-card-row">
+                        <span class="pin">🏪</span>
+                        <div><strong>فروشنده مورد اعتماد</strong><small>تأیید شده توسط ما</small></div>
+                    </div>
+                    <div class="hero-card-row">
+                        <span class="pin">🛍️</span>
+                        <div><strong>خرید امن</strong><small>سفارش مستقل از هر فروشنده</small></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="values-title">
+            <div class="container">
+                <h2 id="values-title" class="visually-hidden">مزایا</h2>
+                <div class="value-strip">
+                    <div class="value-item">
+                        <span class="value-icon">📍</span>
+                        <div><strong>کشف محلی</strong><span>فروشندگان اطراف شما را روی نقشه و در فهرست ببینید.</span></div>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">🏪</span>
+                        <div><strong>تأیید اصالت</strong><span>همه فروشندگان توسط تیم ما بررسی و تأیید می‌شوند.</span></div>
+                    </div>
+                    <div class="value-item">
+                        <span class="value-icon">🛍️</span>
+                        <div><strong>سبد چندفروشنده</strong><span>از چند فروشنده خرید کنید و سفارش‌ها جداگانه ثبت می‌شوند.</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="vendors-title">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 id="vendors-title">فروشگاه‌های پیشنهادی</h2>
+                        <p>فروشندگان محلی تأیید شده</p>
+                    </div>
+                    <a class="section-link" href="/search.html?type=vendors">همه فروشگاه‌ها</a>
+                </div>
+                <div id="vendors-grid" class="vendors-grid" aria-live="polite"></div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="map-title" style="padding-top:0">
+            <div class="container">
+                <div class="map-section">
+                    <div class="map-section-head">
+                        <h3 id="map-title">موقعیت فروشندگان روی نقشه</h3>
+                        <div class="map-legend">
+                            <span class="legend-item"><span class="legend-dot"></span> فروشنده فعال</span>
+                        </div>
+                    </div>
+                    <div id="map" class="map-container"></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="section" aria-labelledby="products-title" style="padding-top:0">
+            <div class="container">
+                <div class="section-head">
+                    <div>
+                        <h2 id="products-title">محصولات محبوب</h2>
+                        <p>جدیدترین محصولات فروشندگان</p>
+                    </div>
+                    <a class="section-link" href="/search.html">همه محصولات</a>
+                </div>
+                <div id="products-grid" class="products-grid" aria-live="polite"></div>
+            </div>
+        </section>
+        <!-- Seller promotion: guests only. main.js reveals it via app:ready. -->
+        <section class="section seller-cta-section" id="seller-promo" aria-labelledby="seller-promo-title" hidden></section>
+    </main>
+
+    <footer class="footer"></footer>
+
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/main.js"></script>
+</body>
+</html>

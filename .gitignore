@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+
+# Environment files (never commit secrets)
+.env
+.env.local
+.env.*.local
+
+# Database files (development data, not source)
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+*.db
+
+# Test artifacts
+test-results/
+results.json/
+playwright-report/
+*.har
+
+# Logs
+*.log
+npm-debug.log*
+
+# Editor and OS files
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# Temporary seed assembly parts
+scripts/.seedparts/

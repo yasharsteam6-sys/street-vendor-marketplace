@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400" viewBox="0 0 600 400">
+  <defs>
+    <linearGradient id="bg-beverage-2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#efe9dd"/>
+      <stop offset="1" stop-color="#dbcfa9"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#bg-beverage-2)"/>
+  <circle cx="352" cy="150" r="96" fill="#6b4a1f" opacity="0.14"/>
+  
+  <path d="M 231 64 h 139 l -12 181 a 57 57 0 0 1 -114 0 Z" fill="#6b4a1f"/>
+  <path d="M 231 118 h 136" stroke="white" stroke-width="10" opacity="0.5"/>
+  <ellipse cx="300" cy="64" rx="69" ry="15" fill="white" opacity="0.35"/>
+  <path d="M 369 94 q 42 5 32 42" fill="none" stroke="#6b4a1f" stroke-width="10" stroke-linecap="round"/>
+  <text x="300" y="356" text-anchor="middle" font-family="Tahoma, Arial, sans-serif" font-size="30" font-weight="bold" fill="#6b4a1f">نوشیدنی و قهوه</text>
+</svg>

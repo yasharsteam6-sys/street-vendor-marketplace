@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>پنل فروشنده - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="vendor">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="dashboard-container">
+            <div class="dashboard-header">
+                <div>
+                    <h1>پنل فروشنده</h1>
+                    <p class="page-subtitle">مدیریت محصولات، سفارش‌ها و موقعیت مکانی</p>
+                </div>
+                <span id="vendor-status" class="badge badge-warning"><span class="dot"></span>در انتظار تأیید</span>
+            </div>
+            <div class="dashboard-tabs" role="tablist" aria-label="بخش‌های پنل">
+                <button class="dashboard-tab active" type="button" role="tab" aria-selected="true" data-tab="overview">نمای کلی</button>
+                <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-tab="products">محصولات</button>
+                <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-tab="orders">سفارش‌ها</button>
+                <button class="dashboard-tab" type="button" role="tab" aria-selected="false" data-tab="location">موقعیت مکانی</button>
+            </div>
+            <section id="tab-overview" class="dashboard-tab-content active" role="tabpanel">
+                <h2 class="visually-hidden">آمار کلی</h2>
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <span class="stat-icon"></span>
+                        <h3 id="stat-products">۰</h3><p>کل محصولات</p>
+                    </div>
+                    <div class="stat-card stat-success">
+                        <span class="stat-icon"></span>
+                        <h3 id="stat-active-products">۰</h3><p>محصولات فعال</p>
+                    </div>
+                    <div class="stat-card stat-info">
+                        <span class="stat-icon"></span>
+                        <h3 id="stat-orders">۰</h3><p>کل سفارش‌ها</p>
+                    </div>
+                    <div class="stat-card stat-warning">
+                        <span class="stat-icon"></span>
+                        <h3 id="stat-pending-orders">۰</h3><p>سفارش‌های در انتظار</p>
+                   </div>
+                </div>
+                <div class="panel">
+                    <h3 style="margin-bottom: var(--space-4)">دسترسی‌های سریع</h3>
+                    <div class="btn-group">
+                        <button class="btn btn-primary" type="button" data-goto-tab="products">افزودن محصول جدید</button>
+                        <button class="btn btn-secondary" type="button" data-goto-tab="location">به‌روزرسانی موقعیت</button>
+                    </div>
+                </div>
+                <div id="approval-notice" class="panel hidden" style="border-color: var(--color-warning); background: var(--color-warning-weak)">
+                    <div class="confirm-body">
+                        <span class="confirm-icon"></span>
+                        <div>
+                            <strong>حساب شما در انتظار تأیید است</strong>
+                            <p class="text-sm text-muted" style="margin-top:4px">تا زمان تأیید توسط مدیر نمی‌توانید محصول ثبت کنید.</p>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            <section id="tab-products" class="dashboard-tab-content" role="tabpanel">
+                <div class="product-form" id="product-form-section">
+                    <h3 id="product-form-title">افزودن محصول جدید</h3>
+                    <form id="product-form" novalidate>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="product-name">نام محصول <span class="required">*</span></label>
+                                <input type="text" id="product-name" name="name" required placeholder="نام محصول را وارد کنید">
+                            </div>
+                            <div class="form-group">
+                                <label for="product-price">قیمت (ریال) <span class="required">*</span></label>
+                                <input type="number" id="product-price" name="price" required placeholder="قیمت به ریال" min="0" dir="ltr">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-description">توضیحات</label>
+                            <textarea id="product-description" name="description" rows="3" placeholder="توضیحات محصول"></textarea>
+                        </div>
+                        <div class="form-grid-2">
+                            <div class="form-group">
+                                <label for="product-quantity">تعداد در دسترس <span class="required">*</span></label>
+                                <input type="number" id="product-quantity" name="quantity" required min="0" value="0" dir="ltr">
+                            </div>
+                            <div class="form-group">
+                                <label for="product-category">دسته‌بندی</label>
+                                <input type="text" id="product-category" name="category" placeholder="دسته‌بندی محصول (اختیاری)">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="product-image">آدرس عکس</label>
+                            <input type="text" id="product-image" name="image" placeholder="لینک عکس محصول (اختیاری)" dir="ltr">
+                        </div>
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary">افزودن محصول</button>
+                            <button type="button" id="cancel-product-btn" class="btn btn-secondary hidden">انصراف از ویرایش</button>
+                        </div>
+                    </form>
+                </div>
+                <div class="table-wrap">
+                    <table class="data-table">
+                        <caption class="visually-hidden">لیست محصولات</caption>
+                        <thead>
+                            <tr>
+                                <th scope="col">عکس</th>
+                                <th scope="col">نام</th>
+                                <th scope="col">قیمت</th>
+                                <th scope="col">تعداد در دسترس</th>
+                                <th scope="col">وضعیت</th>
+                                <th scope="col">عملیات</th>
+                            </tr>
+                        </thead>
+                        <tbody id="products-table-body"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="tab-orders" class="dashboard-tab-content" role="tabpanel">
+                <div id="orders-container"></div>
+            </section>
+            <section id="tab-location" class="dashboard-tab-content" role="tabpanel">
+                <div class="panel location-panel">
+                    <h3 style="margin-bottom: var(--space-4)">موقعیت مکانی فروشگاه شما</h3>
+                    <div class="location-toolbar">
+                        <button type="button" id="get-gps-btn" class="btn btn-secondary">استفاده از موقعیت من</button>
+                        <button type="button" id="clear-location-btn" class="btn btn-ghost">حذف موقعیت</button>
+                    </div>
+                    <div id="vendor-location-map" style="height:300px"></div>
+                    <div class="location-coords" style="margin-top: var(--space-4)">
+                        <div class="form-group">
+                            <label for="latitude">عرض جغرافیایی</label>
+                            <input type="text" id="latitude" name="latitude" inputmode="decimal" placeholder="به صورت خودکار پر می‌شود" dir="ltr">
+                        </div>
+                        <div class="form-group">
+                            <label for="longitude">طول جغرافیایی</label>
+                            <input type="text" id="longitude" name="longitude" inputmode="decimal" placeholder="به صورت خودکار پر می‌شود" dir="ltr">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="address">آدرس</label>
+                        <input type="text" id="address" name="address" placeholder="آدرس فروشگاه خود را وارد کنید">
+                    </div>
+                    <div class="form-actions">
+                        <button id="save-location-btn" class="btn btn-primary">ذخیره موقعیت</button>
+                    </div>
+                </div>
+            </section>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/vendor-dashboard.js"></script>
+</body>
+</html>

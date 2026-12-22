@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>فروشگاه - بازارچه خیابانی</title>
+    <link rel="stylesheet" href="/css/tokens.css">
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/vendor/maplibre-gl/maplibre-gl.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+</head>
+<body data-area="customer">
+    <a class="skip-link" href="#main-content">رفتن به محتوای اصلی</a>
+    <header class="header"></header>
+    <main class="main" id="main-content">
+        <div class="vendor-detail">
+            <div id="vendor-loading" class="loading">
+                <div class="spinner" role="status"></div>
+                <span>در حال بارگذاری فروشگاه...</span>
+            </div>
+            <div id="vendor-content" class="hidden">
+                <nav class="breadcrumb" aria-label="مسیر">
+                    <a href="/">خانه</a>
+                    <span class="breadcrumb-sep" aria-hidden="true">/</span>
+                    <span id="vendor-name-breadcrumb" aria-current="page">فروشنده</span>
+                </nav>
+                <div class="vendor-header">
+                    <div id="vendor-avatar" class="vendor-avatar"></div>
+                    <div class="vendor-info">
+                        <h1 id="vendor-business-name"></h1>
+                        <p id="vendor-description"></p>
+                        <div class="vendor-meta">
+                            <span class="meta-chip" id="vendor-phone-chip"></span>
+                            <span class="meta-chip" id="vendor-address-chip"></span>
+                            <span class="meta-chip" id="vendor-status-chip"></span>
+                        </div>
+                    </div>
+                </div>
+                <div id="vendor-map" class="vendor-map"></div>
+                <div class="section-head" style="margin-top: var(--space-8)">
+                    <div>
+                        <h2>محصولات این فروشگاه</h2>
+                        <p id="vendor-products-count"></p>
+                    </div>
+                </div>
+                <div id="vendor-products" class="products-grid" aria-live="polite"></div>
+            </div>
+            <div id="vendor-error" class="error-state hidden">
+                <span class="empty-icon"></span>
+                <h2>فروشگاه یافت نشد</h2>
+                <p>این فروشگاه ممکن است وجود نداشته باشد یا حذف شده باشد.</p>
+                <a class="btn btn-primary" href="/">بازگشت به صفحه اصلی</a>
+            </div>
+        </div>
+    </main>
+    <footer class="footer"></footer>
+    <script src="/vendor/maplibre-gl/maplibre-gl.js"></script>
+    <script src="/js/icons.js"></script>
+    <script src="/js/api.js"></script>
+    <script src="/js/ui.js"></script>
+    <script src="/js/header.js"></script>
+    <script src="/js/map.js"></script>
+    <script src="/js/main.js"></script>
+    <script src="/js/vendor.js"></script>
+</body>
+</html>
