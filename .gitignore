@@ -18,6 +18,10 @@ results.json/
 playwright-report/
 *.har
 
+# Screenshots produced by the test suites (regenerated on every run)
+tests/shot-*.png
+tests/raster-canvas.png
+
 # Logs
 *.log
 npm-debug.log*
@@ -31,3 +35,6 @@ Thumbs.db
 
 # Temporary seed assembly parts
 scripts/.seedparts/
+
+# Local design-tool cache (session state, not project config)
+.impeccable/hook.cache.json
